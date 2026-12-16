@@ -82,6 +82,9 @@ export default buildConfig({
     // Uploads go to Vercel Blob when a token is set (production); local dev falls back to the filesystem.
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      // Keep the Blob plugin's media columns (prefix, _objectKey) in the schema even when the
+      // plugin is off locally, so local migrations match production, where it is on.
+      alwaysInsertFields: true,
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
